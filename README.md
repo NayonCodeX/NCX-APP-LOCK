@@ -1,14 +1,16 @@
 # 🔒 App Lock — PIN & Pattern Security
 
-**App Lock** by [NayonCodeX](https://github.com/NayonCodeX) is a premium privacy and security app: lock your apps with a **PIN** or a **pattern**, hide private apps in a **vault**, and catch intruders with a built-in **attempt log**. This is the free web / PWA demo version — it works in any modern browser, installs on your phone, and runs fully offline.
+**App Lock** by [Nayon Ahamed — NayonCodeX](https://github.com/NayonCodeX) is a premium privacy and security app: lock your apps with a **PIN** or a **pattern**, hide private apps in a **vault**, and catch intruders with a built-in **attempt log**. This is the free web / PWA demo version — it works in any modern browser, installs on your phone, and runs fully offline.
+
+## 🌐 Live Demo
+
+**[Try App Lock live](https://nayoncodex.github.io/NCX-APP-LOCK/)** — the app runs directly in your browser via GitHub Pages, no download needed.
 
 ## ⬇️ Download
 
-- **Download the app (ZIP):** https://github.com/NayonCodeX/NCX-APP-LOCK/archive/refs/heads/main.zip
-- **Use it live in your browser:** https://nayoncodex.github.io/NCX-APP-LOCK/
-- **Source code:** https://github.com/NayonCodeX/NCX-APP-LOCK
+**[⬇️ Download App Lock (ZIP)](https://github.com/NayonCodeX/NCX-APP-LOCK/archive/refs/heads/main.zip)** — one click, the whole app downloads as a ZIP file. Unzip it and open `index.html` — no install, no build step, no account needed.
 
-Just download the ZIP, unzip it, and open `index.html` — no install, no build step, no account needed.
+Or on GitHub: click the green **Code** button → **Download ZIP**.
 
 ## ✨ Features
 
@@ -51,9 +53,12 @@ Plain HTML, CSS and JavaScript — no framework, no build step, no dependencies,
 | `manifest.json` | PWA manifest |
 | `sw.js` | Service worker — offline caching of the app shell |
 | `icon.svg` | Padlock icon |
+| `sitemap.xml` / `robots.txt` | Search-engine discoverability |
 
 ## 👤 Author
 
-**Nayon Ahamed — [NayonCodeX](https://github.com/NayonCodeX)**
+Made by Nayon Ahamed — [NayonCodeX](https://github.com/NayonCodeX) — [Facebook](https://facebook.com/NayonAhamedOfficial)
 
-Free and open source. Made with care in Bangladesh 🇧🇩
+## 📄 License
+
+Free to use and share. Made in Bangladesh 🇧🇩

@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0b1220"/><rect x="118" y="216" width="276" height="208" rx="36" fill="#7c5cff"/><path d="M176 216 v-48 a80 80 0 0 1 160 0 v48" fill="none" stroke="#38bdf8" stroke-width="36" stroke-linecap="round"/><circle cx="256" cy="300" r="26" fill="#0b1220"/><rect x="246" y="300" width="20" height="56" rx="10" fill="#0b1220"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a4d"/>
+      <stop offset="1" stop-color="#3b1d7a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- shield -->
+  <path d="M256 72 L400 128 V252 C400 348 336 420 256 448 C176 420 112 348 112 252 V128 Z" fill="#7c5cff" stroke="#38bdf8" stroke-width="10" stroke-linejoin="round"/>
+  <!-- padlock shackle -->
+  <path d="M196 252 v-28 a60 60 0 0 1 120 0 v28" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round"/>
+  <!-- padlock body -->
+  <rect x="172" y="252" width="168" height="132" rx="28" fill="#0b1220"/>
+  <!-- keyhole -->
+  <circle cx="256" cy="300" r="18" fill="#38bdf8"/>
+  <rect x="248" y="306" width="16" height="36" rx="8" fill="#38bdf8"/>
+</svg>
