@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>App Lock — PIN &amp; Pattern Security</title>
+<meta name="description" content="App Lock by NayonCodeX — a free, offline-first app locker. Lock apps with a PIN or pattern, hide private apps in a vault, and see intruder attempts. All data stays on your device.">
+<meta name="keywords" content="app lock, pin lock, pattern lock, app hider, privacy, security, PWA, Bangla, NayonCodeX">
+<meta name="author" content="Nayon Ahamed — NayonCodeX">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/NayonCodeX/NCX-APP-LOCK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="App Lock — PIN &amp; Pattern Security">
+<meta property="og:description" content="Lock your apps with a PIN or pattern, hide private apps in a vault, and track intruder attempts. Free, offline, by NayonCodeX.">
+<meta property="og:url" content="https://github.com/NayonCodeX/NCX-APP-LOCK">
+<meta property="og:site_name" content="App Lock">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="App Lock — PIN &amp; Pattern Security">
+<meta name="twitter:description" content="Lock your apps with a PIN or pattern and hide private apps in a vault. Free and offline, by NayonCodeX.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </span>
+    <div>
+      <h1>App Lock</h1>
+      <small>by NayonCodeX</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="installBtn" class="btn small hidden" type="button">Install</button>
+  </div>
+</header>
+
+<main>
+  <!-- First-run / change credential setup -->
+  <section id="setupView" class="view hidden" aria-label="Set up your lock">
+    <h2 id="setupTitle">Set up your lock</h2>
+    <p id="setupHint" class="muted">Choose a PIN or a pattern. It is stored only as a secure hash on this device — never as plain text.</p>
+    <p class="muted">আপনার পিন বা প্যাটার্ন সেট করুন। এটি শুধু হ্যাশ আকারে আপনার ডিভাইসেই থাকবে।</p>
+    <div class="seg" role="group" aria-label="Lock type">
+      <button id="setupModePin" class="seg-btn active" type="button">PIN</button>
+      <button id="setupModePattern" class="seg-btn" type="button">Pattern</button>
+    </div>
+
+    <div id="setupPinArea">
+      <div id="setupPinDots" class="dots" aria-live="polite"></div>
+      <div id="setupPinPad" class="keypad" aria-label="PIN keypad"></div>
+      <p class="muted small">PIN: 4–6 digits. Enter it twice to confirm.</p>
+    </div>
+
+    <div id="setupPatternArea" class="hidden">
+      <div id="setupPatternWrap" class="pattern-wrap">
+        <svg id="setupPatternSvg" class="pattern-svg" aria-hidden="true"></svg>
+        <div id="setupPatternGrid" class="pattern-grid" aria-label="Pattern grid"></div>
+      </div>
+      <p id="setupPatternHint" class="muted small">Draw a pattern connecting at least 4 dots. Draw it twice to confirm.</p>
+    </div>
+
+    <p id="setupError" class="error hidden" role="alert"></p>
+    <div class="row">
+      <button id="setupConfirmBtn" class="btn primary" type="button">Save lock</button>
+      <button id="setupCancelBtn" class="btn hidden" type="button">Cancel</button>
+    </div>
+  </section>
+
+  <!-- Main apps list -->
+  <section id="mainView" class="view" aria-label="Locked apps">
+    <p id="lockStatusText" class="status">Lock is on. Tap a locked app to unlock it.</p>
+    <h2>Your apps</h2>
+    <p class="muted small">Use the lock switch on each app. Locked apps ask for your PIN or pattern before opening.</p>
+    <ul id="appsList" class="apps"></ul>
+
+    <h2>Hidden apps — Vault</h2>
+    <p class="muted small">Hidden apps disappear from the list above. Only your PIN or pattern can open the vault.</p>
+    <div id="vaultLocked" class="vault-box">
+      <button id="vaultBtn" class="btn primary" type="button">Open vault</button>
+    </div>
+    <ul id="vaultApps" class="apps hidden"></ul>
+
+    <div class="row">
+      <button id="setupLockBtn" class="btn primary hidden" type="button">Set up lock</button>
+      <button id="settingsBtn" class="btn" type="button">Settings</button>
+      <button id="logBtn" class="btn" type="button">Intruder log</button>
+    </div>
+  </section>
+
+  <!-- Opened demo app -->
+  <section id="appView" class="view hidden" aria-label="Opened app">
+    <button id="appBackBtn" class="btn" type="button">&larr; Back to apps</button>
+    <h2 id="appViewTitle">App</h2>
+    <p id="appViewBody" class="muted"></p>
+    <div id="appViewContent" class="app-screen"></div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settingsView" class="view hidden" aria-label="Settings">
+    <button id="settingsBackBtn" class="btn" type="button">&larr; Back</button>
+    <h2>Settings</h2>
+    <p id="lockoutInfo" class="muted"></p>
+    <div class="stack">
+      <button id="changePinBtn" class="btn" type="button">Change PIN</button>
+      <button id="changePatternBtn" class="btn" type="button">Change pattern</button>
+      <button id="switchModeBtn" class="btn" type="button">Switch PIN / pattern</button>
+      <button id="turnOffBtn" class="btn danger" type="button">Turn lock off</button>
+    </div>
+    <h3>Biometric unlock</h3>
+    <p id="bioStatus" class="muted small"></p>
+    <div class="row">
+      <button id="bioSetupBtn" class="btn" type="button">Set up biometric unlock</button>
+      <button id="bioRemoveBtn" class="btn hidden" type="button">Remove biometric</button>
+    </div>
+    <h3>Danger zone</h3>
+    <p class="muted small">Reset removes the lock, all locked-app choices, hidden apps and the intruder log from this device. There is no recovery — if you forget your PIN or pattern, reset is the only way back in.</p>
+    <button id="resetBtn" class="btn danger" type="button">Reset everything</button>
+  </section>
+
+  <!-- Intruder log -->
+  <section id="logView" class="view hidden" aria-label="Intruder log">
+    <button id="logBackBtn" class="btn" type="button">&larr; Back</button>
+    <h2>Intruder log</h2>
+    <p class="muted small">Every failed unlock attempt is recorded here with its time.</p>
+    <ul id="logList" class="log"></ul>
+    <button id="clearLogBtn" class="btn" type="button">Clear log</button>
+  </section>
+</main>
+
+<!-- Lock screen overlay -->
+<div id="lockOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <span class="lock-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </span>
+    <h2 id="lockTitle">Locked</h2>
+    <p id="lockSubtitle" class="muted">Enter your PIN to continue</p>
+    <p id="lockCountdown" class="error hidden"></p>
+
+    <div id="lockPinArea">
+      <div id="lockPinDots" class="dots" aria-live="polite"></div>
+      <div id="lockPinPad" class="keypad" aria-label="PIN keypad"></div>
+    </div>
+
+    <div id="lockPatternArea" class="hidden">
+      <div id="lockPatternWrap" class="pattern-wrap">
+        <svg id="lockPatternSvg" class="pattern-svg" aria-hidden="true"></svg>
+        <div id="lockPatternGrid" class="pattern-grid" aria-label="Pattern grid"></div>
+      </div>
+      <p class="muted small">Draw your pattern</p>
+    </div>
+
+    <p id="lockMsg" class="error hidden" role="alert"></p>
+    <button id="lockBioBtn" class="btn hidden" type="button">Unlock with biometrics</button>
+    <button id="lockCancelBtn" class="btn" type="button">Cancel</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<footer>
+  <p>App Lock v1.0 — free &amp; open source by <a href="https://github.com/NayonCodeX">NayonCodeX</a> • Works offline • Your PIN is stored only as a hash, on your device.</p>
+  <p>অ্যাপ লক — অফলাইনে চলে, আপনার পিন শুধু আপনার ডিভাইসেই থাকে।</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
