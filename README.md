@@ -1,16 +1,41 @@
-# 🔒 App Lock — PIN & Pattern Security
+<div align="center">
+
+# 🔒 App Lock
+
+### PIN & Pattern Security — lock your apps, hide private apps in a vault, and catch intruders.
+
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Try_it_now-00C853?style=for-the-badge)](https://nayoncodex.github.io/NCX-APP-LOCK/)
+[![Download ZIP](https://img.shields.io/badge/⬇️_Download-ZIP-2962FF?style=for-the-badge)](https://github.com/NayonCodeX/NCX-APP-LOCK/archive/refs/heads/main.zip)
+[![PWA](https://img.shields.io/badge/PWA-Installable-7F52FF?style=for-the-badge)](https://nayoncodex.github.io/NCX-APP-LOCK/)
+[![Offline](https://img.shields.io/badge/Offline-100%25-00C853?style=for-the-badge)](https://nayoncodex.github.io/NCX-APP-LOCK/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Platform: Web](https://img.shields.io/badge/Platform-Web-181717?style=for-the-badge)](https://nayoncodex.github.io/NCX-APP-LOCK/)
+
+**[🌐 Try App Lock live](https://nayoncodex.github.io/NCX-APP-LOCK/)** &nbsp;·&nbsp; **[⬇️ Download App Lock (ZIP)](https://github.com/NayonCodeX/NCX-APP-LOCK/archive/refs/heads/main.zip)**
+
+</div>
 
 **App Lock** by [Nayon Ahamed — NayonCodeX](https://github.com/NayonCodeX) is a premium privacy and security app: lock your apps with a **PIN** or a **pattern**, hide private apps in a **vault**, and catch intruders with a built-in **attempt log**. This is the free web / PWA demo version — it works in any modern browser, installs on your phone, and runs fully offline.
 
-## 🌐 Live Demo
+---
 
-**[Try App Lock live](https://nayoncodex.github.io/NCX-APP-LOCK/)** — the app runs directly in your browser via GitHub Pages, no download needed.
-
-## ⬇️ Download
+## 📥 Download
 
 **[⬇️ Download App Lock (ZIP)](https://github.com/NayonCodeX/NCX-APP-LOCK/archive/refs/heads/main.zip)** — one click, the whole app downloads as a ZIP file. Unzip it and open `index.html` — no install, no build step, no account needed.
 
 Or on GitHub: click the green **Code** button → **Download ZIP**.
+
+## 📲 Install on your phone (PWA)
+
+1. Open the **[live app](https://nayoncodex.github.io/NCX-APP-LOCK/)** in Chrome on your phone.
+2. Menu → **Add to Home screen** — App Lock installs like a real app.
+3. It works **offline** via the service worker — no internet needed after the first load.
+
+## 🖼️ Screenshot
+
+![App Lock — PIN & Pattern Security by Nayon Ahamed](og-image.png)
+
+*Real app preview — the live app at [nayoncodex.github.io/NCX-APP-LOCK](https://nayoncodex.github.io/NCX-APP-LOCK/).*
 
 ## ✨ Features
 
@@ -55,9 +80,14 @@ Plain HTML, CSS and JavaScript — no framework, no build step, no dependencies,
 | `icon.svg` | Padlock icon |
 | `sitemap.xml` / `robots.txt` | Search-engine discoverability |
 
-## 👤 Author
+---
 
-Made by Nayon Ahamed — [NayonCodeX](https://github.com/NayonCodeX) — [Facebook](https://facebook.com/NayonAhamedOfficial)
+## 👤 Credit
+
+**Made by Nayon Ahamed · NayonCodeX**
+
+- GitHub: https://github.com/NayonCodeX
+- Facebook: [Nayon Ahamed](https://facebook.com/NayonAhamedOfficial)
 
 ## 📄 License
 
