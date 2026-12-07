@@ -317,7 +317,7 @@
   }
   function updateSetupHint() {
     var base = setupMode === 'pin'
-      ? 'PIN: 4–6 digits. Enter it twice to confirm.'
+      ? 'PIN: 4–6 digits. Enter it twice to confirm. On a computer you can also type the digits on your keyboard.'
       : 'Draw a pattern connecting at least 4 dots. Draw it twice to confirm.';
     $('setupHint').textContent = setupFirst
       ? (setupMode === 'pin' ? 'Enter the same PIN again to confirm.' : 'Draw the same pattern again to confirm.')
@@ -369,15 +369,17 @@
     });
   }
 
+  function setupDigit(k) {
+    if (k === 'C') { setupPin = ''; }
+    else if (k === 'Del') { setupPin = setupPin.slice(0, -1); }
+    else if (setupPin.length < 6) { setupPin += k; }
+    paintDots($('setupPinDots'), setupPin.length, 6);
+  }
+
   function wireSetup() {
     $('setupModePin').addEventListener('click', function () { setSetupMode('pin'); });
     $('setupModePattern').addEventListener('click', function () { setSetupMode('pattern'); });
-    buildPinPad($('setupPinPad'), $('setupPinDots'), 6, function (k) {
-      if (k === 'C') { setupPin = ''; }
-      else if (k === 'Del') { setupPin = setupPin.slice(0, -1); }
-      else if (setupPin.length < 6) { setupPin += k; }
-      paintDots($('setupPinDots'), setupPin.length, 6);
-    });
+    buildPinPad($('setupPinPad'), $('setupPinDots'), 6, setupDigit);
     buildPattern($('setupPatternGrid'), $('setupPatternSvg'), function (pattern) {
       finishSetup(pattern);
     });
@@ -492,17 +494,19 @@
     }
   }
 
+  function lockDigit(k) {
+    if (isLockedOut()) { startCountdown(); return; }
+    if (k === 'C') { lockPin = ''; }
+    else if (k === 'Del') { lockPin = lockPin.slice(0, -1); }
+    else if (lockPin.length < (state.pinLength || 4)) { lockPin += k; }
+    paintDots($('lockPinDots'), lockPin.length, state.pinLength || 4);
+    if (lockPin.length === (state.pinLength || 4)) {
+      verifyAndDispatch(lockPin, 'pin');
+    }
+  }
+
   function wireLock() {
-    buildPinPad($('lockPinPad'), $('lockPinDots'), 6, function (k) {
-      if (isLockedOut()) { startCountdown(); return; }
-      if (k === 'C') { lockPin = ''; }
-      else if (k === 'Del') { lockPin = lockPin.slice(0, -1); }
-      else if (lockPin.length < (state.pinLength || 4)) { lockPin += k; }
-      paintDots($('lockPinDots'), lockPin.length, state.pinLength || 4);
-      if (lockPin.length === (state.pinLength || 4)) {
-        verifyAndDispatch(lockPin, 'pin');
-      }
-    });
+    buildPinPad($('lockPinPad'), $('lockPinDots'), 6, lockDigit);
     buildPattern($('lockPatternGrid'), $('lockPatternSvg'), function (pattern) {
       verifyAndDispatch(pattern, 'pattern');
     });
@@ -844,10 +848,33 @@
     }
   }
 
+  /* ---------- keyboard PIN entry (desktop) ---------- */
+  function wireKeyboard() {
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      var key = e.key;
+      var digit = /^[0-9]$/.test(key) ? key : (key === 'Backspace' ? 'Del' : null);
+      // Lock screen has priority: it is an overlay on top of everything.
+      if (!$('lockOverlay').classList.contains('hidden') && !$('lockPinArea').classList.contains('hidden') && state.mode !== 'pattern') {
+        if (digit) { e.preventDefault(); lockDigit(digit); }
+        else if (key === 'Escape') { e.preventDefault(); closeLock(); }
+        return;
+      }
+      // Setup screen (first run / change PIN).
+      if (!$('setupView').classList.contains('hidden') && setupMode === 'pin' && !$('setupPinArea').classList.contains('hidden')) {
+        if (digit) { e.preventDefault(); setupDigit(digit); }
+        else if (key === 'Escape' && !$('setupCancelBtn').classList.contains('hidden')) { e.preventDefault(); $('setupCancelBtn').click(); }
+      }
+    });
+  }
+
   /* ---------- init ---------- */
   function init() {
     wireSetup();
     wireLock();
+    wireKeyboard();
     wireMain();
     wirePwa();
     renderAll();
